@@ -1,0 +1,18 @@
+SYSTEM: 6-Axis Robotic Arm Assembly (Model: SR-2026)
+--------------------------------------------------
+ERROR_CODE: E-4021 (Kinematic Joint Overload)
+CRITICAL STEPS:
+1. Immediately isolate secondary auxiliary power to Axis 3 and Axis 4.
+2. Check internal torque sensor voltages. Normal operating range is
+1.2V to 1.8V.
+3. If voltage exceeds 2.4V, execute emergency axis recalibration
+sequence via G-code: M112 followed by G28 X0 Y0.
+4. Do not restart primary conveyor integration until Joint 3
+temperature drops below 45°C.
+ERROR_CODE: E-1022 (Actuator Communication Loss)
+CRITICAL STEPS:
+1. Check standard RS-485 serial bus connections at the base controller
+block.
+2. Ping system node ID 0x0F to verify packet delivery stability.
+3. If packet loss exceeds 15%, cycle the internal terminal logic gate
+power switch.
